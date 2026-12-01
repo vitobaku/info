@@ -1,11 +1,12 @@
-const D={"Abşeron":["s:Xırdalan","Masazır","Saray","Digah","Mehdiabad","Güzdək"],
-"Binəqədi":["m:8 Noyabr","m:Memar Əcəmi","Xocəsən","Biləcəri","Sulutəpə","Rəsulzadə","a:9-cu mikrorayon"],
-"Xətai":["m:Əhmədli","m:Həzi Aslanov","m:Xalqlar Dostluğu","m:Neftçilər","a:Ağ şəhər"],
+const D={"🚇 Bütün metro":["m:20 Yanvar","m:28 May","m:8 Noyabr","m:Avtovağzal","m:Azadlıq prospekti","m:Bakmil","m:Cəfər Cabbarlı","m:Dərnəgül","m:Elmlər Akademiyası","m:Əhmədli","m:Gənclik","m:Həzi Aslanov","m:Xalqlar Dostluğu","m:Xətai","m:Xocəsən","m:İçərişəhər","m:İnşaatçılar","m:Koroğlu","m:Qara Qarayev","m:Memar Əcəmi","m:Memar Əcəmi-2","m:Neftçilər","m:Nəriman Nərimanov","m:Nəsimi","m:Nizami","m:Sahil","m:Ulduz"],
+"Abşeron":["s:Xırdalan","Masazır","Saray","Digah","Mehdiabad","Güzdək"],
+"Binəqədi":["m:8 Noyabr","m:Memar Əcəmi","m:Memar Əcəmi-2","m:Avtovağzal","m:Xocəsən","m:Dərnəgül","m:Azadlıq prospekti","m:Nəsimi","m:20 Yanvar","Xocəsən","Biləcəri","Sulutəpə","Rəsulzadə","a:9-cu mikrorayon"],
+"Xətai":["m:Əhmədli","m:Həzi Aslanov","m:Xalqlar Dostluğu","m:Neftçilər","m:Xətai","a:Ağ şəhər"],
 "Xəzər":["Şüvəlan","Buzovna","Mərdəkan","Zirə","Qala","Dübəndi","Şağan"],
 "Qaradağ":["Lökbatan","Puta","Sahil","Ələt","Səngəçal"],
 "Nərimanov":["m:Nəriman Nərimanov","m:Ulduz","m:Bakmil","Təzəpir"],
-"Nəsimi":["m:28 May","m:Gənclik","m:Memar Əcəmi","a:Nəsimi bazarı"],
-"Nizami":["m:Nizami","m:Neftçilər","m:Qara Qarayev","m:Gənclik"],
+"Nəsimi":["m:28 May","m:Cəfər Cabbarlı","m:Gənclik","m:Memar Əcəmi","m:Memar Əcəmi-2","m:Nəsimi","m:20 Yanvar","m:Koroğlu","a:Nəsimi bazarı"],
+"Nizami":["m:Nizami","m:Neftçilər","m:Qara Qarayev","m:Gənclik","m:Koroğlu"],
 "Pirallahı":["Pirallahı"],
 "Sabunçu":["Sabunçu","Bakıxanov","Maştağa","Bilgəh","Nardaran","Zabrat","Ramana","Savalan","Kürdəxanı","Pirşağı"],
 "Səbail":["m:İçərişəhər","m:Sahil","Bayıl","Badamdar"],
@@ -47,11 +48,17 @@ $("nx").onclick=()=>{vm=new Date(vm.getFullYear(),vm.getMonth()+1,1);cal()};
 document.querySelectorAll("#svc button").forEach(b=>b.onclick=()=>{
  const k=b.dataset.s,was=opened;
  if(!opened){sv={p:k==="p",d:k==="d"};opened=true;$("fold").classList.add("open")}
- else{const nv={...sv,[k]:!sv[k]};if(!nv.p&&!nv.d){toast("Kamida bir xidməti seçin");return}sv=nv}
+ else{const nv={...sv,[k]:!sv[k]};if(!nv.p&&!nv.d){toast("Zəhmət olmasa bir xidməti seçin");return}sv=nv}
  upd();
  if(sv[k]){const el=k==="p"?$("st1"):$("dstep");setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),was?40:700)}
 });
 $("hwa").onclick=()=>{$("svc").classList.add("hl");setTimeout(()=>$("svc").classList.remove("hl"),2200)};
+$("bsf").onclick=e=>{
+ e.preventDefault();
+ const was=opened;
+ if(!opened){sv={p:true,d:false};opened=true;$("fold").classList.add("open");upd()}
+ setTimeout(()=>$("st1").scrollIntoView({behavior:"smooth",block:"start"}),was?40:700);
+};
 $("gi").oninput=e=>{const v=e.target.value.trim();gy=v?{n:v}:null;upd()};
 $("it").oninput=()=>upd();
 function upd(){
